@@ -9,6 +9,9 @@ ifeq ($(OS),Windows_NT)
     EXE := .exe
     # The server must run outside an MSYS2 shell, without MinGW's DLLs
     LDFLAGS += -static
+    # libstdc++'s regex can overflow the default 2 MB stack on a long line, and Linux
+    # gives 8 MB
+    LDFLAGS += -Wl,--stack,8388608
     # The manifest makes file names UTF-8, as they are everywhere else
     MANIFEST_OBJECT = $(OBJ_DIR)/src/poryscript-pls.o
     WINDRES ?= windres
