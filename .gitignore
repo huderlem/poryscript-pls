@@ -21,6 +21,14 @@ go.work
 __debug_bin
 
 
+#############
+# C++ items #
+#############
+# Built executables and objects
+/poryscript-pls
+/build/
+
+
 #################
 # VS Code Items #
 #################
