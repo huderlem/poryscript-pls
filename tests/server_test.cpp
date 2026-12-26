@@ -183,7 +183,7 @@ TEST_CASE("getCommands replaces the cached commands of a file")
     }
 }
 
-TEST_CASE("onInitialized handles other requests between files")
+TEST_CASE("onInitialized handles other requests before the file list and between files")
 {
     auto client = std::make_shared<testClient>();
     client->filepaths = {"/a.pory", "/b.pory"};
@@ -197,8 +197,8 @@ TEST_CASE("onInitialized handles other requests between files")
     CHECK(got == std::vector<std::string>{
         "client/registerCapability ",
         "client/registerCapability ",
-        "poryscript/getPoryscriptFiles ",
         "hover",
+        "poryscript/getPoryscriptFiles ",
         "poryscript/readfs file:///a.pory",
         "poryscript/readfs file:///b.pory",
     });

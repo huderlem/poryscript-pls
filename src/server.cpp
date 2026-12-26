@@ -162,6 +162,8 @@ jsonrpc2::error poryscriptServer::onInitialized()
         connection->Call("client/registerCapability", params, result);
     }
     std::vector<std::string> filepaths;
+    // Go handles other messages at the same time.
+    connection->handleRequests();
     if (jsonrpc2::error err = connection->Call("poryscript/getPoryscriptFiles", nullptr, filepaths)) {
         std::cerr << err.text;
     }
