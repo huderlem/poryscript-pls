@@ -1,0 +1,2 @@
+#define VAR_RESULT 0x800D
+#define VAR_TEMP_1 0x4001

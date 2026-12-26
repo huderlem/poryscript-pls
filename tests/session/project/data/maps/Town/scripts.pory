@@ -1,0 +1,41 @@
+const TOWN_NPC = 1
+
+mapscripts Town_MapScripts {
+    MAP_SCRIPT_ON_LOAD: Town_OnLoad
+}
+
+script Town_OnLoad {
+    setvar(VAR_TEMP_1, 2)
+}
+
+script Town_EventScript_Npc {
+    lock
+    if (flag(FLAG_VISITED)) {
+        msgbox("Hello again! é\n"
+               "Welcome back.$", MSGBOX_NPC)
+    } else {
+        msgbox(format("This text is formatted."))
+        special(HealPlayerParty)
+    }
+    applymovement(TOWN_NPC, Town_Movement_Npc)
+    setvar(VAR_TEMP_1)
+    end
+}
+
+movement Town_Movement_Npc {
+    walk_up * 2
+    walk_sideways
+    face_player
+}
+
+text Town_Text_Sign {
+    "A sign.$"
+}
+
+script Town_EventScript_Sign {
+    msgbox("This line is much too long for the box.$")
+    msgbox()
+    if (checkitem(ITEM_POTION) == TRUE) {
+        special(ShowTownMap)
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "defaultFontId": "small",
+  "fonts": {
+    "small": {
+      "maxLineLength": 120,
+      "numLines": 2,
+      "cursorOverlapWidth": 0,
+      "widths": {
+        " ": 3,
+        "i": 4,
+        "default": 6
+      }
+    }
+  }
+}

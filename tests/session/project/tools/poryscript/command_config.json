@@ -1,0 +1,10 @@
+{
+  "autovar_commands": {
+    "specialvar": {
+      "var_name_arg_position": 0
+    },
+    "checkitem": {
+      "var_name": "VAR_RESULT"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+script Broken {
+    if (flag(FLAG_HIDDEN) {
+        lock
+    }
+}

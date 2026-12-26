@@ -1,0 +1,20 @@
+[
+{"request": "initialize", "params": {"processId": null, "rootUri": "file://${ROOT}", "capabilities": {"workspace": {"configuration": true, "workspaceFolders": false}}}},
+{"notify": "initialized", "params": {}},
+{"open": "data/maps/Town/scripts.pory"},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"notify": "$/cancelRequest", "params": {"id": 0}},
+{"notify": "textDocument/didClose", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}},
+{"request": "textDocument/hover", "params": {}},
+{"request": "textDocument/completion", "params": {"textDocument": 5}},
+{"notify": "textDocument/didOpen", "params": {"textDocument": {"uri": 7}}},
+{"fail": "poryscript/readfs", "error": {"code": -32603, "message": "Request failed with message: boom", "data": {"a": 1}}},
+{"change": "data/maps/Town/scripts.pory", "text": "script A {\n"},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"request": "textDocument/semanticTokens/full", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}},
+{"settings": {}},
+{"fail": "workspace/configuration", "error": {"code": -32603, "message": "Request failed with message: boom", "data": {"a": 1}}},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"request": "shutdown"},
+{"notify": "exit"}
+]

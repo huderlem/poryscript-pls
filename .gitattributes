@@ -3,3 +3,5 @@
 Makefile text eol=lf
 *.cpp text eol=lf
 *.h text eol=lf
+# The language server's output depends on these bytes, so git must never change them.
+tests/session/** -text

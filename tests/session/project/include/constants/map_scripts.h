@@ -1,0 +1,1 @@
+#define MAP_SCRIPT_ON_LOAD 1

@@ -1,0 +1,8 @@
+script Common_EventScript_Heal {
+    special(HealPlayerParty)
+    msgbox("All better.")
+}
+
+mart Common_Mart {
+    ITEM_POTION
+}

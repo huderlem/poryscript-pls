@@ -1,0 +1,8 @@
+[
+{"openOnRead": true},
+{"request": "initialize", "params": {"processId": null, "rootUri": "file://${ROOT}", "capabilities": {"workspace": {"configuration": true, "workspaceFolders": true}}}},
+{"notify": "initialized", "params": {}},
+{"openOnRead": false},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 11, "character": 8}}},
+{"request": "textDocument/semanticTokens/full", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+]

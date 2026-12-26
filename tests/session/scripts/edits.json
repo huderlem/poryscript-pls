@@ -1,0 +1,18 @@
+[
+{"request": "initialize", "params": {"processId": null, "rootUri": "file://${ROOT}", "capabilities": {"workspace": {"configuration": true, "workspaceFolders": true}}}},
+{"notify": "initialized", "params": {}},
+{"open": "data/maps/Town/scripts.pory"},
+{"open": "data/scripts/broken.pory"},
+{"open": "data/maps/Town/scripts.inc"},
+{"open": "missing.pory"},
+{"change": "data/maps/Town/scripts.pory", "text": "script A {\n    lock\n"},
+{"change": "data/maps/Town/scripts.pory", "text": "const B = 1\nscript A {\n    setvar(B)\n    msgbox(\"one\")\n}\n"},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 2, "character": 11}}},
+{"notify": "textDocument/didChange", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory", "version": 9}, "contentChanges": []}},
+{"notify": "workspace/didChangeWatchedFiles", "params": {"changes": [{"uri": "file://${ROOT}/asm/macros/event.inc", "type": 2}]}},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"settings": {"commandIncludes": ["asm/macros/movement.inc"], "symbolIncludes": []}},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"change": "data/maps/Town/scripts.pory", "text": ""},
+{"request": "textDocument/semanticTokens/full", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+]

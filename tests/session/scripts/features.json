@@ -1,0 +1,22 @@
+[
+{"request": "initialize", "params": {"processId": null, "rootUri": "file://${ROOT}", "capabilities": {"workspace": {"configuration": true, "workspaceFolders": true}}}},
+{"notify": "initialized", "params": {}},
+{"open": "data/maps/Town/scripts.pory"},
+{"request": "textDocument/completion", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 11, "character": 8}}},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 3, "character": 25}}},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 19, "character": 19}}},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 17, "character": 17}}},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 11, "character": 5}}},
+{"request": "textDocument/definition", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 0, "character": 0}}},
+{"request": "textDocument/signatureHelp", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 7, "character": 12}}},
+{"request": "textDocument/signatureHelp", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 7, "character": 24}}},
+{"request": "textDocument/signatureHelp", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "position": {"line": 7, "character": 4}}},
+{"request": "textDocument/semanticTokens/full", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}},
+{"request": "textDocument/codeAction", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "range": {"start": {"line": 13, "character": 16}, "end": {"line": 13, "character": 16}}, "context": {"diagnostics": []}}},
+{"resolve": 0},
+{"resolve": 1},
+{"resolve": 2},
+{"resolve": 4},
+{"request": "textDocument/codeAction", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "range": {"start": {"line": 16, "character": 23}, "end": {"line": 16, "character": 23}}, "context": {"diagnostics": []}}},
+{"request": "textDocument/codeAction", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}, "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 0}}, "context": {"diagnostics": []}}}
+]

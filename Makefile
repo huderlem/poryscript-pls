@@ -1,7 +1,7 @@
 # The poryscript sources come from the poryscript/ submodule:
 #   git submodule update --init
 
-.PHONY: all go check clean FORCE
+.PHONY: all go check check-session clean FORCE
 
 EXE :=
 MANIFEST_OBJECT :=
@@ -79,6 +79,10 @@ go:
 
 check: $(TEST_RUNNER)
 	./$(TEST_RUNNER)
+
+# Compares the server's messages with the Go server's. Not for Windows.
+check-session: $(TARGET)
+	python3 tests/session/fakeclient.py --check ./$(TARGET)
 
 $(TEST_RUNNER): $(TEST_OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)

@@ -1,0 +1,92 @@
+--> {"id": 0, "jsonrpc": "2.0", "method": "initialize", "params": {"capabilities": {"workspace": {"configuration": true, "workspaceFolders": false}}, "processId": null, "rootUri": "file://${ROOT}"}}
+<-- {"id": 0, "jsonrpc": "2.0", "result": {"capabilities": {"codeActionProvider": {"resolveProvider": true}, "completionProvider": {}, "definitionProvider": true, "semanticTokensProvider": {"full": true, "id": 0, "legend": {"tokenModifiers": null, "tokenTypes": ["keyword", "function", "enumMember", "variable"]}}, "signatureHelpProvider": {"triggerCharacters": ["(", ","]}, "textDocumentSync": {"change": 1, "openClose": true}}}}
+--> {"jsonrpc": "2.0", "method": "initialized", "params": {}}
+<-- {"id": 0, "jsonrpc": "2.0", "method": "client/registerCapability", "params": {"registrations": [{"id": "workspace/didChangeConfiguration", "method": "workspace/didChangeConfiguration"}]}}
+--> {"id": 0, "jsonrpc": "2.0", "result": null}
+<-- {"id": 1, "jsonrpc": "2.0", "method": "poryscript/getPoryscriptFiles", "params": null}
+--> {"id": 1, "jsonrpc": "2.0", "result": ["${ROOT}/data/maps/Town/scripts.pory", "${ROOT}/data/scripts/broken.pory", "${ROOT}/data/scripts/common.pory"]}
+<-- {"id": 2, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"id": 2, "jsonrpc": "2.0", "result": "const TOWN_NPC = 1\n\nmapscripts Town_MapS... (769 characters)"}
+<-- {"id": 3, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/scripts/broken.pory"}
+--> {"id": 3, "jsonrpc": "2.0", "result": "script Broken {\n    if (flag(FLAG_HIDDEN) {\n        lock\n    }\n}\n"}
+<-- {"id": 4, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/scripts/common.pory"}
+--> {"id": 4, "jsonrpc": "2.0", "result": "script Common_EventScript_Heal {\n    special(HealPlayerParty)\n    msgbox(\"All better.\")\n}\n\nmart Common_Mart {\n    ITEM_POTION\n}\n"}
+--> {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"languageId": "poryscript", "text": "const TOWN_NPC = 1\n\nmapscripts Town_MapS... (769 characters)", "uri": "file://${ROOT}/data/maps/Town/scripts.pory", "version": 1}}}
+<-- {"id": 5, "jsonrpc": "2.0", "method": "workspace/configuration", "params": {"items": [{"scopeUri": "file://${ROOT}/data/maps/Town/scripts.pory", "section": "languageServerPoryscript"}]}}
+--> {"id": 5, "jsonrpc": "2.0", "result": [{"commandConfigFilepath": "tools/poryscript/command_config.json", "commandIncludes": ["asm/macros/event.inc", "asm/macros/movement.inc"], "fontConfigFilepath": "tools/poryscript/font_config.json", "poryscript-pls": {"path": null}, "symbolIncludes": [{"expression": "^\\s*def_special\\s+(\\w+)", "file": "data/specials.inc", "type": "special"}, {"expression": "^\\s*#define\\s+(FLAG_\\w+)\\s+(.+)", "file": "include/constants/flags.h", "type": "define"}, {"expression": "^\\s*#define\\s+(VAR_\\w+)\\s+(.+)", "file": "include/constants/vars.h", "type": "define"}, {"expression": "^\\s*#define\\s+(ITEM_\\w+)\\s+(.+)", "file": "include/constants/items.h", "type": "define"}, {"expression": "^\\s*#define\\s+(SE_\\w+)\\s+(.+)", "file": "include/constants/songs.h", "type": "define"}, {"expression": "^\\s*#define\\s+(MUS_\\w+)\\s+(.+)", "file": "include/constants/songs.h", "type": "define"}, {"expression": "^\\s*#define\\s+(MAP_SCRIPT_\\w+)\\s+(.+)", "file": "include/constants/map_scripts.h", "type": "define"}], "trace": {"server": "off"}}]}
+<-- {"id": 6, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "tools/poryscript/command_config.json"}
+--> {"id": 6, "jsonrpc": "2.0", "result": "{\n  \"autovar_commands\": {\n    \"specialvar\": {\n      \"var_name_arg_position\": 0\n    },\n    \"checkitem\": {\n      \"var_name\": \"VAR_RESULT\"\n    }\n  }\n}"}
+<-- {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"diagnostics": [{"message": "left side of binary expression must be var(), flag(), defeated(), or autovar command. Instead, found 'checkitem'", "range": {"end": {"character": 17, "line": 37}, "start": {"character": 8, "line": 37}}, "severity": 1, "source": "Poryscript"}], "uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}
+--> {"id": 1, "jsonrpc": "2.0", "method": "textDocument/completion", "params": {"position": {"character": 0, "line": 0}, "textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+<-- {"id": 7, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "asm/macros/event.inc"}
+--> {"id": 7, "jsonrpc": "2.0", "result": "\t@ Locks the player.\n\t.macro lock\n\t.byte... (435 characters)"}
+<-- {"id": 8, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "asm/macros/movement.inc"}
+--> {"id": 8, "jsonrpc": "2.0", "result": "\tcreate_movement_action walk_up, 0\n\tcreate_movement_action walk_down, 1\n\tcreate_movement_action face_player, 2\n"}
+<-- {"id": 9, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "data/specials.inc"}
+--> {"id": 9, "jsonrpc": "2.0", "result": "gSpecials::\n\tdef_special HealPlayerParty\n\tdef_special ShowTownMap\n"}
+<-- {"id": 10, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "data/specials.inc"}
+--> {"id": 10, "jsonrpc": "2.0", "result": "file://${ROOT}/data/specials.inc"}
+<-- {"id": 11, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/flags.h"}
+--> {"id": 11, "jsonrpc": "2.0", "result": "#define FLAG_VISITED 0x1\n#define FLAG_HIDDEN 0x2\n"}
+<-- {"id": 12, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/flags.h"}
+--> {"id": 12, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/flags.h"}
+<-- {"id": 13, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/vars.h"}
+--> {"id": 13, "jsonrpc": "2.0", "result": "#define VAR_RESULT 0x800D\n#define VAR_TEMP_1 0x4001\n"}
+<-- {"id": 14, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/vars.h"}
+--> {"id": 14, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/vars.h"}
+<-- {"id": 15, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/items.h"}
+--> {"id": 15, "jsonrpc": "2.0", "result": "#define ITEM_POTION 13\n"}
+<-- {"id": 16, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/items.h"}
+--> {"id": 16, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/items.h"}
+<-- {"id": 17, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/songs.h"}
+--> {"id": 17, "jsonrpc": "2.0", "result": "#define SE_SELECT 5\n#define MUS_TOWN 350\n"}
+<-- {"id": 18, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/songs.h"}
+--> {"id": 18, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/songs.h"}
+<-- {"id": 19, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/songs.h"}
+--> {"id": 19, "jsonrpc": "2.0", "result": "#define SE_SELECT 5\n#define MUS_TOWN 350\n"}
+<-- {"id": 20, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/songs.h"}
+--> {"id": 20, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/songs.h"}
+<-- {"id": 21, "jsonrpc": "2.0", "method": "poryscript/readfile", "params": "include/constants/map_scripts.h"}
+--> {"id": 21, "jsonrpc": "2.0", "result": "#define MAP_SCRIPT_ON_LOAD 1\n"}
+<-- {"id": 22, "jsonrpc": "2.0", "method": "poryscript/getfileuri", "params": "include/constants/map_scripts.h"}
+--> {"id": 22, "jsonrpc": "2.0", "result": "file://${ROOT}/include/constants/map_scripts.h"}
+<-- {"id": 1, "jsonrpc": "2.0", "result": [{"detail": "0x1", "kind": 21, "label": "FLAG_VISITED"}, {"detail": "0x2", "kind": 21, "label": "FLAG_HIDDEN"}, {"detail": "0x4001", "kind": 21, "label": "VAR_TEMP_1"}, {"detail": "0x800D", "kind": 21, "label": "VAR_RESULT"}, {"detail": "1", "kind": 21, "label": "MAP_SCRIPT_ON_LOAD"}, {"detail": "13", "kind": 21, "label": "ITEM_POTION"}, {"detail": "350", "kind": 21, "label": "MUS_TOWN"}, {"detail": "5", "kind": 21, "label": "SE_SELECT"}, {"detail": "Compile time switch", "insertText": "poryswitch(${0:SWITCH_CONDITION}) {\n    _:\n}", "insertTextFormat": 2, "kind": 14, "label": "poryswitch"}, {"detail": "Format String", "insertText": "format(\"$0\")", "insertTextFormat": 2, "kind": 3, "label": "format"}, {"detail": "Get the status of a trainer", "insertText": "defeated(${0:TRAINER_ID})", "insertTextFormat": 2, "kind": 18, "label": "defeated"}, {"detail": "Get the value of a flag", "insertText": "flag(${0:FLAG_ID})", "insertTextFormat": 2, "kind": 18, "label": "flag"}, {"detail": "Get the value of a variable", "insertText": "var(${0:VAR_ID})", "insertTextFormat": 2, "kind": 18, "label": "var"}, {"detail": "Global Scope (Poryscript)", "kind": 14, "label": "global"}, {"detail": "Inline Moves", "insertText": "moves($0)", "insertTextFormat": 2, "kind": 3, "label": "moves"}, {"detail": "Label", "kind": 3, "label": "MAP_SCRIPT_ON_LOAD"}, {"detail": "Local Scope (Poryscript)", "kind": 14, "label": "local"}, {"detail": "Map Scripts", "kind": 3, "label": "Town_MapScripts"}, {"detail": "Mapscript Section (Poryscript)", "insertText": "mapscripts ${0:MyMapscripts} {\n    \n}", "insertTextFormat": 2, "kind": 7, "label": "mapscripts"}, {"detail": "Mart (Poryscript)", "insertText": "mart ${0:MyMart} {\n    \n}", "insertTextFormat": 2, "kind": 7, "label": "mart"}, {"detail": "Mart Items", "kind": 5, "label": "Common_Mart"}, {"detail": "Movement (Poryscript)", "insertText": "movement ${0:MyMovement} {\n    \n}", "insertTextFormat": 2, "kind": 7, "label": "movement"}, {"detail": "Movement Script", "kind": 5, "label": "Town_Movement_Npc"}, {"detail": "Raw Section (Poryscript)", "insertText": "raw `\n$0\n`", "insertTextFormat": 2, "kind": 7, "label": "raw"}, {"detail": "Script (Poryscript)", "insertText": "script ${0:MyScript} {\n    \n}", "insertTextFormat": 2, "kind": 7, "label": "script"}, {"detail": "Script", "kind": 3, "label": "Broken"}, {"detail": "Script", "kind": 3, "label": "Common_EventScript_Heal"}, {"detail": "Script", "kind": 3, "label": "Town_EventScript_Npc"}, {"detail": "Script", "kind": 3, "label": "Town_EventScript_Sign"}, {"detail": "Script", "kind": 3, "label": "Town_OnLoad"}, {"detail": "Special Function", "kind": 3, "label": "HealPlayerParty"}, {"detail": "Special Function", "kind": 3, "label": "ShowTownMap"}, {"detail": "Text (Poryscript)", "insertText": "text ${0:MyString} {\n    \n}", "insertTextFormat": 2, "kind": 7, "label": "text"}, {"detail": "Text", "kind": 5, "label": "Town_Text_Sign"}, {"kind": 14, "label": "break"}, {"kind": 14, "label": "case"}, {"kind": 14, "label": "continue"}, {"kind": 14, "label": "elif"}, {"kind": 14, "label": "else"}, {"kind": 14, "label": "if"}, {"kind": 14, "label": "switch"}, {"kind": 14, "label": "while"}, {"kind": 21, "label": "TOWN_NPC"}]}
+--> {"jsonrpc": "2.0", "method": "$/cancelRequest", "params": {"id": 0}}
+--> {"jsonrpc": "2.0", "method": "textDocument/didClose", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+--> {"id": 2, "jsonrpc": "2.0", "method": "textDocument/hover", "params": {}}
+<-- {"error": {"code": 0, "data": null, "message": "unsupported request method 'textDocument/hover'"}, "id": 2, "jsonrpc": "2.0"}
+--> {"id": 3, "jsonrpc": "2.0", "method": "textDocument/completion", "params": {"textDocument": 5}}
+<-- {"error": {"code": 0, "data": null, "message": "json: cannot unmarshal number into Go struct field CompletionParams.textDocument of type lsp.TextDocumentIdentifier"}, "id": 3, "jsonrpc": "2.0"}
+--> {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"uri": 7}}}
+--> {"jsonrpc": "2.0", "method": "textDocument/didChange", "params": {"contentChanges": [{"text": "script A {\n"}], "textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory", "version": 2}}}
+<-- {"id": 23, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 23, "jsonrpc": "2.0"}
+<-- {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics", "params": {"diagnostics": [], "uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}
+--> {"id": 4, "jsonrpc": "2.0", "method": "textDocument/definition", "params": {"position": {"character": 0, "line": 0}, "textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+<-- {"id": 24, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 24, "jsonrpc": "2.0"}
+<-- {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 4, "jsonrpc": "2.0"}
+--> {"id": 5, "jsonrpc": "2.0", "method": "textDocument/semanticTokens/full", "params": {"textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+<-- {"id": 25, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 25, "jsonrpc": "2.0"}
+<-- {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 5, "jsonrpc": "2.0"}
+--> {"jsonrpc": "2.0", "method": "workspace/didChangeConfiguration", "params": {"settings": null}}
+--> {"id": 6, "jsonrpc": "2.0", "method": "textDocument/completion", "params": {"position": {"character": 0, "line": 0}, "textDocument": {"uri": "file://${ROOT}/data/maps/Town/scripts.pory"}}}
+<-- {"id": 26, "jsonrpc": "2.0", "method": "workspace/configuration", "params": {"items": [{"scopeUri": "file://${ROOT}/data/maps/Town/scripts.pory", "section": "languageServerPoryscript"}]}}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 26, "jsonrpc": "2.0"}
+<-- {"id": 27, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 27, "jsonrpc": "2.0"}
+<-- {"id": 28, "jsonrpc": "2.0", "method": "workspace/configuration", "params": {"items": [{"scopeUri": "file://${ROOT}/data/maps/Town/scripts.pory", "section": "languageServerPoryscript"}]}}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 28, "jsonrpc": "2.0"}
+<-- {"id": 29, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
+--> {"error": {"code": -32603, "data": {"a": 1}, "message": "Request failed with message: boom"}, "id": 29, "jsonrpc": "2.0"}
+<-- {"id": 6, "jsonrpc": "2.0", "result": [{"detail": "Mart Items", "kind": 5, "label": "Common_Mart"}, {"detail": "Script", "kind": 3, "label": "Broken"}, {"detail": "Script", "kind": 3, "label": "Common_EventScript_Heal"}]}
+--> {"id": 7, "jsonrpc": "2.0", "method": "shutdown"}
+<-- {"error": {"code": 0, "data": null, "message": "unsupported request method 'shutdown'"}, "id": 7, "jsonrpc": "2.0"}
+--> {"jsonrpc": "2.0", "method": "exit"}
+--> EOF
+stderr: jsonrpc2 handler: notification "$/cancelRequest" handling error: unsupported request method '$/cancelRequest'
+stderr: jsonrpc2 handler: notification "textDocument/didClose" handling error: unsupported request method 'textDocument/didClose'
+stderr: jsonrpc2 handler: notification "textDocument/didOpen" handling error: json: cannot unmarshal number into Go struct field TextDocumentItem.textDocument.uri of type lsp.DocumentURI
+stderr: jsonrpc2 handler: notification "exit" handling error: unsupported request method 'exit'
+exit: 0

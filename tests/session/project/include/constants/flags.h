@@ -1,0 +1,2 @@
+#define FLAG_VISITED 0x1
+#define FLAG_HIDDEN 0x2
