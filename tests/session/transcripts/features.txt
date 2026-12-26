@@ -10,7 +10,7 @@
 <-- {"id": 3, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/maps/Town/scripts.pory"}
 --> {"id": 3, "jsonrpc": "2.0", "result": "const TOWN_NPC = 1\n\nmapscripts Town_MapS... (769 characters)"}
 <-- {"id": 4, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/scripts/broken.pory"}
---> {"id": 4, "jsonrpc": "2.0", "result": "script Broken {\n    if (flag(FLAG_HIDDEN) {\n        lock\n    }\n}\n"}
+--> {"id": 4, "jsonrpc": "2.0", "result": "script Broken {\n    if flag(FLAG_HIDDEN) {\n        lock\n    }\n}\n"}
 <-- {"id": 5, "jsonrpc": "2.0", "method": "poryscript/readfs", "params": "file://${ROOT}/data/scripts/common.pory"}
 --> {"id": 5, "jsonrpc": "2.0", "result": "script Common_EventScript_Heal {\n    special(HealPlayerParty)\n    msgbox(\"All better.\")\n}\n\nmart Common_Mart {\n    ITEM_POTION\n}\n"}
 --> {"jsonrpc": "2.0", "method": "textDocument/didOpen", "params": {"textDocument": {"languageId": "poryscript", "text": "const TOWN_NPC = 1\n\nmapscripts Town_MapS... (769 characters)", "uri": "file://${ROOT}/data/maps/Town/scripts.pory", "version": 1}}}

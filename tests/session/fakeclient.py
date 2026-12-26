@@ -4,8 +4,8 @@
 
   fakeclient.py [options] SERVER PROJECT SCRIPT.json      run one server, print the transcript
   fakeclient.py --diff OTHER [options] SERVER PROJECT S   run both servers, diff the transcripts
-  fakeclient.py --check [options] SERVER                  run every script in scripts/ on project/,
-                                                          and diff with transcripts/ (from the Go server)
+  fakeclient.py --check [options] SERVER                  run every script in scripts/ on a copy of
+                                                          project/, and diff with transcripts/ (from the Go server)
 
 PROJECT is a directory laid out like a decomp project. The server's own requests are
 answered from it as client/src/extension.ts answers them. SCRIPT is a list of steps:
@@ -36,7 +36,7 @@ are written as "*". After "silent" stderr is left out, because in Go it is a rac
 A step without a reply to wait for ends when the server has sent nothing for --quiet
 milliseconds. On a slow machine, a longer pause splits a step: raise it if transcripts vary.
 """
-import argparse, copy, difflib, json, os, pathlib, queue, re, subprocess, sys, threading, time, urllib.parse
+import argparse, copy, difflib, json, os, pathlib, queue, re, shutil, subprocess, sys, tempfile, threading, time, urllib.parse
 
 DEFAULT_SETTINGS = {
     "commandIncludes": ["asm/macros/event.inc", "asm/macros/movement.inc"],
@@ -302,7 +302,10 @@ def main():
     args = p.parse_args()
     here = pathlib.Path(__file__).resolve().parent
     if args.check:
-        args.project = str(here / "project")
+        # A copy, because the path of the checkout can contain characters that a URI escapes.
+        temp = tempfile.TemporaryDirectory()
+        args.project = os.path.join(temp.name, "project")
+        shutil.copytree(here / "project", args.project)
     elif not args.script:
         p.error("PROJECT and SCRIPT are needed")
     if pathlib.Path(os.path.abspath(args.project)).as_uri() != "file://" + os.path.abspath(args.project):

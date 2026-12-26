@@ -18,10 +18,11 @@ ifeq ($(OS),Windows_NT)
 endif
 TARGET := poryscript-pls$(EXE)
 
-# "make check" builds and runs the unit tests. Add STRICT=1 to turn warnings into
-# errors, and SANITIZE=1 to catch memory errors and undefined behavior (not
-# available with MinGW). Both also work without "check", to build the server that
-# way. See poryscript's STYLE.md for why each flag is here.
+# "make check" builds and runs the unit tests, and the session tests, which need
+# python3. Add STRICT=1 to turn warnings into errors, and SANITIZE=1 to catch
+# memory errors and undefined behavior (not available with MinGW). Both also work
+# without "check", to build the server that way. See poryscript's STYLE.md for why
+# each flag is here.
 CXX      ?= g++
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter -Werror=format
 
@@ -77,12 +78,19 @@ build/config: FORCE
 go:
 	go build -o build/poryscript-pls-go$(EXE)
 
-check: $(TEST_RUNNER)
+# The session tests come last, so that the unit tests also run without python3. They are left
+# out on Windows, where MSYS2 has no python3 by default.
+check: $(TEST_RUNNER) $(TARGET)
 	./$(TEST_RUNNER)
+ifneq ($(OS),Windows_NT)
+	$(CHECK_SESSION)
+endif
 
-# Compares the server's messages with the Go server's. Not for Windows.
+# Compares the server's messages with the Go server's
 check-session: $(TARGET)
-	python3 tests/session/fakeclient.py --check ./$(TARGET)
+	$(CHECK_SESSION)
+
+CHECK_SESSION = python3 tests/session/fakeclient.py --check ./$(TARGET)
 
 $(TEST_RUNNER): $(TEST_OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)

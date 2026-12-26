@@ -1,5 +1,6 @@
 #include "parse_token.h"
 
+#include <iostream>
 #include <regex>
 #include <string>
 #include <vector>
@@ -64,6 +65,8 @@ std::vector<MiscToken> ParseMiscTokens(const std::string& content, const std::st
     try {
         re = std::regex(expression);
     } catch (const std::regex_error& e) {
+        // Go logs nothing here.
+        std::cerr << fmtSprintf("Failed to compile the symbolIncludes expression '%s': %s\n", expression.c_str(), e.what());
         return {};
     }
     std::vector<MiscToken> tokens;

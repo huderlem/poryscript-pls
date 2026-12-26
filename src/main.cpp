@@ -11,6 +11,7 @@
 #endif
 
 #include "goutil.h"
+#include "server.h"
 
 namespace poryscript {
 
@@ -55,7 +56,7 @@ int main(int argc, char* argv[])
 #endif
     poryscript::parseOptions(std::vector<std::string>(argv, argv + argc));
 
-    // Unit 5.5 replaces this with the server.
-    std::cerr << "poryscript-pls: this C++ build has no language server yet\n";
-    return 1;
+    poryscript::server::poryscriptServer s;
+    s.Run();
+    return 0;
 }
