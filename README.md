@@ -6,12 +6,26 @@ The language server for [Poryscript](https://github.com/huderlem/poryscript).
 
 ## Local Development Setup
 
-First, install [Go](https://go.dev/doc/install).
+The language server is written in C++17. Building it takes `make` and g++ or clang++. On Windows, use an [MSYS2](https://www.msys2.org/) UCRT64 shell with the `make` and `mingw-w64-ucrt-x86_64-gcc` packages.
+
+Clone the repository with its submodule, which holds the Poryscript sources.
+```
+git clone --recurse-submodules https://github.com/huderlem/poryscript-pls
+```
+
+If you already have a clone, run `git submodule update --init` in it instead.
 
 Then, build it!
 ```
-go build
+make
 ```
+
+Run the tests. Except on Windows, they need `python3`, for the session tests in `tests/session/`.
+```
+make check
+```
+
+The older Go version is still in this repository, but releases are no longer built from it. `make go` builds it as `build/poryscript-pls-go`, and `go test ./...` runs its tests.
 
 ## Testing with the Poryscript VS Code Extension
 
@@ -30,6 +44,6 @@ Launch the extension as usual (e.g. pressing `F5`) to test the `poryscript-pls` 
 
 ## Notes
 
-This project's `lsp/` directory is a modified vendor copy of Sourcegraph's LSP bindings for Go. It provides all of the Go structs for the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/specification-current/). Sourcegraph stopped maintaining their library for some reason, but it still seems to be the best library for it.
+These are about the Go version. Its `lsp/` directory is a modified vendor copy of Sourcegraph's LSP bindings for Go. It provides all of the Go structs for the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/specification-current/). Sourcegraph stopped maintaining their library for some reason, but it still seems to be the best library for it.
 
 It also makes use of Sourcegraph's `jsonrpc2` library to facilitate the JSON RPC communications.

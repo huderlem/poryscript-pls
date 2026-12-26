@@ -15,7 +15,7 @@
 
 namespace poryscript {
 
-static const std::string version = "1.0.14";
+static const std::string version = "1.1.0";
 
 static void parseOptions(const std::vector<std::string>& args);
 
