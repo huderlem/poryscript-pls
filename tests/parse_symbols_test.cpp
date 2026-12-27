@@ -6,6 +6,7 @@
 
 #include "goutil.h"
 #include "parse_symbols.h"
+#include "plsutil.h"
 
 namespace poryscript::parse {
 

@@ -22,6 +22,7 @@
 #include "parse_document.h"
 #include "parse_symbols.h"
 #include "parse_token.h"
+#include "plsutil.h"
 #include "server_stdio_conn.h"
 #include "token.h"
 

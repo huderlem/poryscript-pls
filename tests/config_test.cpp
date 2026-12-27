@@ -6,7 +6,7 @@
 #include "json11.hpp"
 
 #include "config.h"
-#include "goutil.h"
+#include "plsutil.h"
 
 namespace poryscript::config {
 

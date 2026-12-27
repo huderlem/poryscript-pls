@@ -5,11 +5,11 @@
 #include "doctest.h"
 #include "json11.hpp"
 
-#include "goutil.h"
 #include "jsonrpc2.h"
 #include "lexer.h"
 #include "lsp_service.h"
 #include "lsp_structures.h"
+#include "plsutil.h"
 #include "refactor.h"
 #include "server_codeaction.h"
 #include "token.h"

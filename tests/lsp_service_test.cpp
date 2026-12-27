@@ -7,10 +7,10 @@
 #include "doctest.h"
 #include "json11.hpp"
 
-#include "goutil.h"
 #include "lsp_semantic_token_encode.h"
 #include "lsp_service.h"
 #include "lsp_structures.h"
+#include "plsutil.h"
 
 namespace poryscript::lsp {
 

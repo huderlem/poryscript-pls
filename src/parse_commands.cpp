@@ -6,6 +6,7 @@
 #include "goutil.h"
 #include "lsp_service.h"
 #include "lsp_structures.h"
+#include "plsutil.h"
 
 namespace poryscript::parse {
 

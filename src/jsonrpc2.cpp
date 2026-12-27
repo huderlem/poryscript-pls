@@ -12,6 +12,7 @@
 #include "json11.hpp"
 
 #include "goutil.h"
+#include "plsutil.h"
 
 namespace poryscript::jsonrpc2 {
 

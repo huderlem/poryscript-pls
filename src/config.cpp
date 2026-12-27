@@ -9,6 +9,7 @@
 #include "goutil.h"
 #include "jsonrpc2.h"
 #include "lsp_service.h"
+#include "plsutil.h"
 
 namespace poryscript::config {
 

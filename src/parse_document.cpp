@@ -8,6 +8,7 @@
 #include "goutil.h"
 #include "lsp_structures.h"
 #include "parse_constants.h"
+#include "plsutil.h"
 
 namespace poryscript::parse {
 

@@ -3,10 +3,10 @@
 #include <string>
 #include <vector>
 
-#include "goutil.h"
 #include "lsp_service.h"
 #include "lsp_structures.h"
 #include "parse_constants.h"
+#include "plsutil.h"
 
 namespace poryscript::parse {
 

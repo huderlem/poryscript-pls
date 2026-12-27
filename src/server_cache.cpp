@@ -12,6 +12,7 @@
 #include "parse_symbols.h"
 #include "parse_token.h"
 #include "parser.h"
+#include "plsutil.h"
 #include "server.h"
 
 namespace poryscript::server {
