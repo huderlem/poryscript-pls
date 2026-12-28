@@ -1,7 +1,7 @@
 # The poryscript sources come from the poryscript/ submodule:
 #   git submodule update --init
 
-.PHONY: all go check check-session clean FORCE
+.PHONY: all check check-session clean FORCE
 
 EXE :=
 MANIFEST_OBJECT :=
@@ -74,10 +74,6 @@ build/config: FORCE
 	@mkdir -p $(@D)
 	@[ "`cat $@ 2>/dev/null`" = "$(OBJ_DIR)" ] || echo $(OBJ_DIR) > $@
 
-# The Go version, to compare the C++ one with
-go:
-	go build -o build/poryscript-pls-go$(EXE)
-
 # The session tests come last, so that the unit tests also run without python3. They are left
 # out on Windows, where MSYS2 has no python3 by default.
 check: $(TEST_RUNNER) $(TARGET)
@@ -86,7 +82,7 @@ ifneq ($(OS),Windows_NT)
 	$(CHECK_SESSION)
 endif
 
-# Compares the server's messages with the Go server's
+# Compares the server's messages with the transcripts recorded from the Go server
 check-session: $(TARGET)
 	$(CHECK_SESSION)
 

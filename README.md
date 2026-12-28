@@ -1,6 +1,6 @@
 # poryscript-pls
 
-[![Actions Status](https://github.com/huderlem/poryscript-pls/workflows/Go/badge.svg)](https://github.com/huderlem/poryscript-pls/actions) [![codecov](https://codecov.io/gh/huderlem/poryscript-pls/branch/master/graph/badge.svg)](https://codecov.io/gh/huderlem/poryscript-pls)
+[![Actions Status](https://github.com/huderlem/poryscript-pls/workflows/C%2B%2B/badge.svg)](https://github.com/huderlem/poryscript-pls/actions)
 
 The language server for [Poryscript](https://github.com/huderlem/poryscript).
 
@@ -25,8 +25,6 @@ Run the tests. Except on Windows, they need `python3`, for the session tests in 
 make check
 ```
 
-The older Go version is still in this repository, but releases are no longer built from it. `make go` builds it as `build/poryscript-pls-go`, and `go test ./...` runs its tests.
-
 ## Testing with the Poryscript VS Code Extension
 
 Clone the Poryscript Language Extension repository.
@@ -44,6 +42,6 @@ Launch the extension as usual (e.g. pressing `F5`) to test the `poryscript-pls` 
 
 ## Notes
 
-These are about the Go version. Its `lsp/` directory is a modified vendor copy of Sourcegraph's LSP bindings for Go. It provides all of the Go structs for the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/specification-current/). Sourcegraph stopped maintaining their library for some reason, but it still seems to be the best library for it.
+The language server was originally written in Go, and was rewritten in C++ along with Poryscript itself. The files `src/lsp_*` and `src/lspext_partial.h` are a port of a modified copy of Sourcegraph's [go-lsp](https://github.com/sourcegraph/go-lsp) bindings for the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/specification-current/); `src/lsp_LICENSE.txt` is its license. `src/jsonrpc2.*` is modeled on Sourcegraph's [jsonrpc2](https://github.com/sourcegraph/jsonrpc2) library.
 
-It also makes use of Sourcegraph's `jsonrpc2` library to facilitate the JSON RPC communications.
+The transcripts in `tests/session/transcripts/` were recorded from the Go server, and the tests compare the C++ server's messages with them.
