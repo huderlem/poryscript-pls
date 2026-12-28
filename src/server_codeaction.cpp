@@ -2,6 +2,7 @@
 
 #include <map>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -176,14 +177,9 @@ std::tuple<lsp::CodeAction, jsonrpc2::error> resolveConvertSingle(lsp::CodeActio
     }
 
     std::string indent = ComputeConversionIndent(content, tok, targetStyle);
-    auto [converted, err] = ConvertString(sourceText, targetStyle, indent);
-    if (!err.empty()) {
-        return {action, err};
-    }
-
     lsp::TextEdit newTextEdit;
     newTextEdit.Range = tokenToLSPRange(tok);
-    newTextEdit.NewText = converted;
+    newTextEdit.NewText = ConvertString(sourceText, targetStyle, indent);
     action.Edit.emplace();
     action.Edit->Changes.emplace();
     (*action.Edit->Changes)[data.URI] = {newTextEdit};
@@ -209,13 +205,13 @@ std::tuple<lsp::CodeAction, jsonrpc2::error> resolveConvertAll(lsp::CodeAction a
             continue;
         }
         std::string indent = ComputeConversionIndent(content, tok, targetStyle);
-        auto [converted, err] = ConvertString(sourceText, targetStyle, indent);
-        if (!err.empty()) {
-            continue;
-        }
         lsp::TextEdit newTextEdit;
         newTextEdit.Range = tokenToLSPRange(tok);
-        newTextEdit.NewText = converted;
+        try {
+            newTextEdit.NewText = ConvertString(sourceText, targetStyle, indent);
+        } catch (const std::runtime_error&) {
+            continue;
+        }
         edits.push_back(newTextEdit);
     }
 

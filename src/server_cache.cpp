@@ -1,6 +1,7 @@
 #include <exception>
 #include <iostream>
 #include <map>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -108,12 +109,11 @@ std::tuple<CommandConfig, jsonrpc2::error> poryscriptServer::getAndCacheAutovarC
     if (!jsonErr.empty()) {
         return {CommandConfig(), jsonErr};
     }
-    auto [commandConfig, configErr] = CommandConfigFromJson(json);
-    if (!configErr.empty()) {
-        return {CommandConfig(), configErr};
+    try {
+        return {CommandConfigFromJson(json), {}};
+    } catch (const std::runtime_error& e) {
+        return {CommandConfig(), e.what()};
     }
-
-    return {commandConfig, {}};
 }
 
 std::tuple<std::map<std::string, parse::ConstantSymbol>, jsonrpc2::error> poryscriptServer::getConstantsInFile(std::string uri)

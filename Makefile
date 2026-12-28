@@ -24,7 +24,7 @@ TARGET := poryscript-pls$(EXE)
 # without "check", to build the server that way. See poryscript's STYLE.md for why
 # each flag is here.
 CXX      ?= g++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter -Werror=format
+CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter
 
 # Each configuration has its own build directory, so their objects never mix
 override OBJ_DIR := build/release
@@ -58,8 +58,9 @@ endif
 SOURCES := $(wildcard src/*.cpp) $(PORYSCRIPT_SOURCES)
 OBJECTS := $(SOURCES:%.cpp=$(OBJ_DIR)/%.o)
 
-# src/main.cpp is left out because the test runner has its own main()
-TEST_SOURCES := $(filter-out src/main.cpp,$(SOURCES)) $(wildcard tests/*.cpp)
+# src/main.cpp is left out because the test runner has its own main(). poryscript's
+# fmtsprintf_test.cpp checks the fmtSprintf calls in the src/ it is run next to.
+TEST_SOURCES := $(filter-out src/main.cpp,$(SOURCES)) $(wildcard tests/*.cpp) poryscript/tests/fmtsprintf_test.cpp
 TEST_OBJECTS := $(TEST_SOURCES:%.cpp=$(OBJ_DIR)/%.o)
 TEST_RUNNER  := $(OBJ_DIR)/run_tests$(EXE)
 

@@ -73,9 +73,7 @@ script Foo {
 
     std::string sourceText = ExtractTokenSourceText(input, tok);
     CHECK(sourceText == "\"Hi\\n\"\n\t\t\"there\"");
-    auto [converted, err] = ConvertString(sourceText, StyleSingleLine, "");
-    CHECK(err == "");
-    CHECK(converted == "\"Hi\\nthere\"");
+    CHECK(ConvertString(sourceText, StyleSingleLine, "") == "\"Hi\\nthere\"");
 }
 
 }  // namespace poryscript

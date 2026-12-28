@@ -1,3 +1,4 @@
+#include <memory>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -6,11 +7,32 @@
 #include "json11.hpp"
 
 #include "config.h"
+#include "jsonrpc2.h"
 #include "plsutil.h"
 
 namespace poryscript::config {
 
+// A client that has already sent its answer.
+struct answerStream : jsonrpc2::ReadWriter {
+    std::string input;
+
+    std::string Read(int size) override;
+    std::string Write(const std::string& data) override;
+};
+
 static std::tuple<PoryscriptSettings, std::string> decode(const std::string& data);
+
+std::string answerStream::Read(int size)
+{
+    std::string data = input.substr(0, size);
+    input.erase(0, size);
+    return data;
+}
+
+std::string answerStream::Write(const std::string& data)
+{
+    return "";
+}
 
 static std::tuple<PoryscriptSettings, std::string> decode(const std::string& data)
 {
@@ -64,6 +86,18 @@ TEST_CASE("PoryscriptSettingsFromJson errors")
         auto [settings, err] = decode(tt.data);
         CHECK(err == tt.want);
     }
+}
+
+TEST_CASE("GetFileSettings with the wrong number of settings")
+{
+    std::string body = R"({"jsonrpc":"2.0","id":0,"result":[{},{}]})";
+    auto stream = std::make_shared<answerStream>();
+    stream->input = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
+    jsonrpc2::Conn conn(stream, nullptr);
+    Config config;
+    config.HasConfigCapability = true;
+    auto [settings, err] = config.GetFileSettings(conn, "a.pory");
+    CHECK(err.text == "failed to fetch config settings. Expected result arry to be one element, but received 2 elements instead");
 }
 
 }  // namespace poryscript::config
