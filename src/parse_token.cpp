@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <regex>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -77,17 +78,24 @@ std::vector<MiscToken> ParseMiscTokens(const std::string& content, const std::st
             lineNumber++;
             continue;
         }
-        for (const std::vector<int>& match : regexpFindAllStringSubmatchIndex(re, line)) {
-            int start = match.at(2);
-            int end = match.at(3);
+        for (std::sregex_iterator it(line.begin(), line.end(), re), last; it != last; ++it) {
+            const std::smatch& match = *it;
+            // Go never finds an empty match inside a UTF-8 character.
+            if (match.length() == 0 && (line[match.position()] & 0xC0) == 0x80) {
+                continue;
+            }
+            bool hasValue = tokenType == "define" && match.size() > 2;
+            if (!match[1].matched || (hasValue && !match[2].matched)) {
+                throw std::out_of_range("a match has no text for a group");
+            }
             MiscToken token;
-            token.Name = stringSlice(line, start, end);
-            token.Position.Character = start;
+            token.Name = match.str(1);
+            token.Position.Character = int(match.position(1));
             token.Position.Line = lineNumber;
             token.Type = tokenType;
             token.Uri = fileUri;
-            if (tokenType == "define" && int(match.size()) > 5) {
-                token.Value = stringSlice(line, match[4], match[5]);
+            if (hasValue) {
+                token.Value = match.str(2);
             }
             tokens.push_back(token);
         }

@@ -153,6 +153,16 @@ TEST_CASE("Expression without a name")
     CHECK(ParseMiscTokens("b", "a", "special", "").size() == 0);
 }
 
+// An empty match can come directly after another match, but is never inside a character.
+TEST_CASE("Expression that can match empty text")
+{
+    std::vector<std::string> results;
+    for (const MiscToken& result : ParseMiscTokens("ab é", R"((\w*))", "special", "")) {
+        results.push_back(fmtSprintf("%s %d", result.Name, result.Position.Character));
+    }
+    CHECK(results == std::vector<std::string>{"ab 0", " 2", " 3", " 5"});
+}
+
 TEST_CASE("Define without a value")
 {
     std::vector<MiscToken> result = ParseMiscTokens("a", "(a)", "define", "");
