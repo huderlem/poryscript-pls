@@ -1,7 +1,4 @@
-# The Makefile breaks under WSL with CRLF line endings, and a raw string literal
-# in a C++ test keeps any \r that the checkout adds.
-Makefile text eol=lf
-*.cpp text eol=lf
-*.h text eol=lf
-# The language server's output depends on these bytes, so git must never change them.
-tests/session/** -text
+# Every text file has LF line endings in every checkout, also on Windows, where
+# git would otherwise check them out with CRLF. The Makefile and the tests,
+# which compare the session transcripts byte for byte, depend on it.
+* text=auto eol=lf
