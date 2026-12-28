@@ -21,8 +21,7 @@ TARGET := poryscript-pls$(EXE)
 # "make check" builds and runs the unit tests, and the session tests, which need
 # python3. Add STRICT=1 to turn warnings into errors, and SANITIZE=1 to catch
 # memory errors and undefined behavior (not available with MinGW). Both also work
-# without "check", to build the server that way. See poryscript's STYLE.md for why
-# each flag is here.
+# without "check", to build the server that way.
 CXX      ?= g++
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter
 
@@ -51,7 +50,7 @@ ifneq ($(MAKECMDGOALS),clean)
     lowercase = $(shell echo $(notdir $(1)) | tr A-Z a-z)
     CLASHES := $(filter-out main.cpp,$(filter $(call lowercase,$(wildcard src/* tests/*)),$(call lowercase,$(wildcard poryscript/src/* poryscript/vendor/*))))
     ifneq ($(CLASHES),)
-        $(error poryscript/ already has a file named $(CLASHES). Rename the one in src/ or tests/; see the poryscript-pls section of poryscript's STYLE.md)
+        $(error poryscript/ already has a file named $(CLASHES). Rename the one in src/ or tests/)
     endif
 endif
 
